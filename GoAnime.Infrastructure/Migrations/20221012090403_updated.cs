@@ -2,7 +2,7 @@
 
 namespace GoAnime.Infrastructure.Migrations
 {
-    public partial class updated : Migration
+    public partial class Updated : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {

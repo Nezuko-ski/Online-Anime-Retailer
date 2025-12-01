@@ -11,7 +11,7 @@ namespace GoAnime.Infrastructure.Migrations
 {
     [DbContext(typeof(AnimeDbContext))]
     [Migration("20221011112903_identity-revealed")]
-    partial class identityrevealed
+    partial class Identityrevealed
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {

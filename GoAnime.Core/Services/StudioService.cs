@@ -8,12 +8,8 @@ using System.Text;
 
 namespace GoAnime.Core.Services
 {
-    public class StudioService : EntityBaseRepository<Studio>, IStudiosService
+    public class StudioService(AnimeDbContext context) : EntityBaseRepository<Studio>(context), IStudiosService
     {
-        public StudioService(AnimeDbContext context) : base(context)
-        {
-        }
-        
     }
-   
+
 }

@@ -11,7 +11,7 @@ namespace GoAnime.Infrastructure.Migrations
 {
     [DbContext(typeof(AnimeDbContext))]
     [Migration("20221007230601_cartitems")]
-    partial class cartitems
+    partial class Cartitems
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {

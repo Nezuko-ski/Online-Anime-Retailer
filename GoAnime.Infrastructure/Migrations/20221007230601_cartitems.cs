@@ -2,7 +2,7 @@
 
 namespace GoAnime.Infrastructure.Migrations
 {
-    public partial class cartitems : Migration
+    public partial class Cartitems : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {

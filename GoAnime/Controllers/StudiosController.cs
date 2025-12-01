@@ -7,13 +7,8 @@ using System.Threading.Tasks;
 
 namespace GoAnime.Controllers
 {
-    public class StudiosController : Controller
+    public class StudiosController(IStudiosService _service) : Controller
     {
-        private readonly IStudiosService _service;
-        public StudiosController(IStudiosService service)
-        {
-            _service = service;
-        }
         public async Task<IActionResult> Index() => View(await _service.GetAllAsync());
         public IActionResult Create() => View();
 

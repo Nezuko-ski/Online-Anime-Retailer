@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace GoAnime.Infrastructure.Migrations
 {
-    public partial class identityrevealed : Migration
+    public partial class Identityrevealed : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {

@@ -11,7 +11,7 @@ namespace GoAnime.Infrastructure.Migrations
 {
     [DbContext(typeof(AnimeDbContext))]
     [Migration("20221015130229_relate")]
-    partial class relate
+    partial class Relate
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {

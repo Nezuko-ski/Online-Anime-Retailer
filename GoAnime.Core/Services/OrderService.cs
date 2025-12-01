@@ -17,7 +17,7 @@ namespace GoAnime.Core.Services
         }
         public async Task<List<Order>> GetOrdersByUserIdAndRoleAsync(string userId, string userRole)
         {
-            var orders = await _context.Orders.Include(v => v.OrderItems).ThenInclude(v => v.Anime)
+            var orders = await _context.Set<Order>().Include(v => v.OrderItems).ThenInclude(v => v.Anime)
                 .Include(v => v.Fan).ToListAsync();
             if(userRole != "Admin")
             {
@@ -32,7 +32,7 @@ namespace GoAnime.Core.Services
                 UserId = userId,
                 Email = userEmail
             };
-            await _context.Orders.AddAsync(order);
+            await _context.Set<Order>().AddAsync(order);
             await _context.SaveChangesAsync();
             foreach (var item in items)
             {
@@ -43,7 +43,7 @@ namespace GoAnime.Core.Services
                     Price = item.Anime.Price,
                     Quantity = item.Quantity
                 };
-                await _context.OrderItems.AddAsync(orderItems);
+                await _context.Set<OrderItem>().AddAsync(orderItems);
             }
             await _context.SaveChangesAsync();
         }

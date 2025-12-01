@@ -29,7 +29,7 @@ namespace GoAnime.Core.CartFunctionality
         }
         public void AddItemToCart(Anime anime)
         {
-            var cartItem = _context.CartItems.FirstOrDefault(v => v.CartId == CartId
+            var cartItem = _context.Set<CartItem>().FirstOrDefault(v => v.CartId == CartId
                 && v.Anime.Id == anime.Id);
             if (cartItem == null)
             {
@@ -39,7 +39,7 @@ namespace GoAnime.Core.CartFunctionality
                     Anime = anime,
                     Quantity = 1,
                 };
-                _context.CartItems.Add(cartItem);
+                _context.Set<CartItem>().Add(cartItem);
             }
             else
             {
@@ -50,7 +50,7 @@ namespace GoAnime.Core.CartFunctionality
 
         public void RemoveItemFromCart(Anime anime)
         {
-            var cartItem = _context.CartItems.FirstOrDefault(v => v.CartId == CartId
+            var cartItem = _context.Set<CartItem>().FirstOrDefault(v => v.CartId == CartId
                 && v.Anime.Id == anime.Id);
             if (cartItem != null)
             {
@@ -60,20 +60,20 @@ namespace GoAnime.Core.CartFunctionality
                 }
                 else
                 {
-                    _context.CartItems.Remove(cartItem);
+                    _context.Set<CartItem>().Remove(cartItem);
                 }
             }
             _context.SaveChanges();
         }
 
-        public List<CartItem> GetCartItems() => CartItems ?? _context.CartItems.Where(v => v
+        public List<CartItem> GetCartItems() => CartItems ?? _context.Set<CartItem>().Where(v => v
         .CartId == CartId).Include(v => v.Anime).ToList();
 
-        public double CartTotal() => _context.CartItems.Where(v => v.CartId == CartId).Sum(v => v.Anime.Price * v.Quantity);
+        public double CartTotal() => _context.Set<CartItem>().Where(v => v.CartId == CartId).Sum(v => v.Anime.Price * v.Quantity);
         public async Task ClearCartAsync()
         {
-            var anime = await _context.CartItems.Where(v => v.CartId == CartId).ToListAsync();
-            _context.CartItems.RemoveRange(anime);
+            var anime = await _context.Set<CartItem>().Where(v => v.CartId == CartId).ToListAsync();
+            _context.Set<CartItem>().RemoveRange(anime);
             await _context.SaveChangesAsync();
         }
     }

@@ -31,7 +31,7 @@ namespace GoAnime.Core.Services
                 EndDate = newAnime.EndDate,
                 AnimeGenre = newAnime.AnimeGenre
             };
-            await _context.AddAsync(anime);
+            await _context.Set<Anime>().AddAsync(anime);
             await _context.SaveChangesAsync();
 
             //Add voice actors
@@ -42,14 +42,14 @@ namespace GoAnime.Core.Services
                     AnimeId = anime.Id,
                     VoiceActorId = voiceActorId
                 };
-                await _context.AddAsync(voiceActor);
+                await _context.Set<VoiceActor_Anime>().AddAsync(voiceActor);
             }
             await _context.SaveChangesAsync();
         }
 
         public async Task<Anime> GetAnimeByIdAsync(int id)
         {
-            return await _context.Anime.Include(v => v.Studio)
+            return await _context.Set<Anime>().Include(v => v.Studio)
                 .Include(v => v.Producer).Include(q => q.VoiceActors_Anime)
                 .ThenInclude(v => v.VoiceActor).FirstOrDefaultAsync(v => v.Id == id);
         }
@@ -58,16 +58,16 @@ namespace GoAnime.Core.Services
         {
             var response = new NewAnimeDropdownVM
             {
-                Studios = await _context.Studios.OrderBy(v => v.Name).ToListAsync(),
-                Producers = await _context.Producers.OrderBy(v => v.FullName).ToListAsync(),
-                VoiceActors = await _context.VoiceActors.OrderBy(v => v.FullName).ToListAsync()
+                Studios = await _context.Set<Studio>().OrderBy(v => v.Name).ToListAsync(),
+                Producers = await _context.Set<Producer>().OrderBy(v => v.FullName).ToListAsync(),
+                VoiceActors = await _context.Set<VoiceActor>().OrderBy(v => v.FullName).ToListAsync()
             };
             return response;
         }
 
         public async Task UpdateAnimeAsync(NewAnimeVM newAnime)
         {
-            var dbAnime = await _context.Anime.FirstOrDefaultAsync(v => v.Id == newAnime.Id);
+            var dbAnime = await _context.Set<Anime>().FirstOrDefaultAsync(v => v.Id == newAnime.Id);
             if(dbAnime != null)
             {
                 dbAnime.Name = newAnime.Name;
@@ -81,8 +81,8 @@ namespace GoAnime.Core.Services
                 dbAnime.AnimeGenre = newAnime.AnimeGenre;
                 await _context.SaveChangesAsync();
             }
-            var existingVoiceActors = await _context.VoiceActors_Anime.Where(v => v.AnimeId == newAnime.Id).ToListAsync();
-            _context.VoiceActors_Anime.RemoveRange(existingVoiceActors);
+            var existingVoiceActors = await _context.Set<VoiceActor_Anime>().Where(v => v.AnimeId == newAnime.Id).ToListAsync();
+            _context.Set<VoiceActor_Anime>().RemoveRange(existingVoiceActors);
             await _context.SaveChangesAsync();
 
             //Add voice actors
@@ -93,7 +93,7 @@ namespace GoAnime.Core.Services
                     AnimeId = newAnime.Id,
                     VoiceActorId = voiceActorId
                 };
-                await _context.AddAsync(voiceActor);
+                await _context.Set<VoiceActor_Anime>().AddAsync(voiceActor);
             }
             await _context.SaveChangesAsync();
         }

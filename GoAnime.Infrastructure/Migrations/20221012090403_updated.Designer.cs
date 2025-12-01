@@ -11,7 +11,7 @@ namespace GoAnime.Infrastructure.Migrations
 {
     [DbContext(typeof(AnimeDbContext))]
     [Migration("20221012090403_updated")]
-    partial class updated
+    partial class Updated
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {

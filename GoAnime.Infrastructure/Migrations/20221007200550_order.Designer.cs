@@ -11,7 +11,7 @@ namespace GoAnime.Infrastructure.Migrations
 {
     [DbContext(typeof(AnimeDbContext))]
     [Migration("20221007200550_order")]
-    partial class order
+    partial class Order
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {

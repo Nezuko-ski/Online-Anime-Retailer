@@ -24,14 +24,14 @@ namespace GoAnime.Infrastructure
 
             base.OnModelCreating(modelBuilder);
         }
-        public DbSet<Anime> Anime { get; set; }
-        public DbSet<VoiceActor> VoiceActors { get; set; }
-        public DbSet<VoiceActor_Anime> VoiceActors_Anime { get; set; }
+        public virtual DbSet<Anime> Anime { get; set; }
+        public virtual DbSet<VoiceActor> VoiceActors { get; set; }
+        public virtual DbSet<VoiceActor_Anime> VoiceActors_Anime { get; set; }
         public DbSet<Studio> Studios { get; set; }
         public DbSet<Producer> Producers { get; set; }
-        public DbSet<Order> Orders { get; set; }
-        public DbSet<OrderItem> OrderItems { get; set; }
-        public DbSet<CartItem> CartItems { get; set; }
+        public virtual DbSet<Order> Orders { get; set; }
+        public virtual DbSet<OrderItem> OrderItems { get; set; }
+        public virtual DbSet<CartItem> CartItems { get; set; } = null!;
 
     }
 }
