@@ -64,7 +64,7 @@ GoAnime is a .NET 9.0 web application for browsing, purchasing, and managing ani
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=GoAnimeDb;Trusted_Connection=True;"
+    "DefaultConnectionString": "Data Source=.;Initial Catalog=goanime-db;Integrated Security=True;Pooling=False;TrustServerCertificate=True"
   }
 }
 ```
